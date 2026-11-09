@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# Old loaded profiles may still poll until SketchyBar reloads.
+[[ "$SENDER" == "routine" ]] && exit 0
+
 source "$HOME/.config/sketchybar/variables.sh"
 
 # Extract workspace number from the item name (e.g., "space.1" -> "1")

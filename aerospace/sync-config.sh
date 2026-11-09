@@ -59,6 +59,7 @@ if [ -f "$PERSONAL_CONFIG" ]; then
     echo "" >> "$TARGET_CONFIG"
     echo "# Default: All other windows float" >> "$TARGET_CONFIG"
     echo "[[on-window-detected]]" >> "$TARGET_CONFIG"
+    echo "if = 'true'" >> "$TARGET_CONFIG"
     echo "run = ['layout floating']" >> "$TARGET_CONFIG"
 
     rm -f "$TARGET_CONFIG.bak"

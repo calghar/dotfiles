@@ -5,7 +5,7 @@
 ![macOS](https://img.shields.io/badge/macOS-Sequoia-blue?style=for-the-badge&logo=apple&logoColor=white)
 ![Neovim](https://img.shields.io/badge/Neovim-0.12-brightgreen?style=for-the-badge&logo=neovim&logoColor=white)
 ![Ghostty](https://img.shields.io/badge/Ghostty-1.1-red?style=for-the-badge)
-![AeroSpace](https://img.shields.io/badge/AeroSpace-0.20-orange?style=for-the-badge)
+![AeroSpace](https://img.shields.io/badge/AeroSpace-0.21-orange?style=for-the-badge)
 ![Tmux](https://img.shields.io/badge/Tmux-3.6-green?style=for-the-badge&logo=tmux&logoColor=white)
 
 </div>

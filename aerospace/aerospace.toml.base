@@ -298,4 +298,5 @@ run = ['layout tiling', 'move-node-to-workspace 5']
 
 # Default: All windows float unless explicitly assigned
 [[on-window-detected]]
+if = 'true'
 run = ['layout floating']
