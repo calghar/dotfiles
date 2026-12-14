@@ -131,6 +131,22 @@ setup_symlinks() {
     # Files → ~/
     backup_and_link "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 
+    # Finicky link router → ~/.finicky.ts (live config is gitignored)
+    if [[ -d "$DOTFILES_DIR/finicky" ]]; then
+        if [[ ! -f "$DOTFILES_DIR/finicky/finicky.ts" ]]; then
+            cp "$DOTFILES_DIR/finicky/finicky.example.ts" "$DOTFILES_DIR/finicky/finicky.ts"
+            print_warning "Created finicky/finicky.ts from example — edit it with your browsers and rules"
+        fi
+        backup_and_link "$DOTFILES_DIR/finicky/finicky.ts" "$HOME/.finicky.ts"
+        # ~/.finicky.js takes precedence over ~/.finicky.ts, so move it aside
+        if [[ -e "$HOME/.finicky.js" ]] || [[ -L "$HOME/.finicky.js" ]]; then
+            local backup_dir="$DOTFILES_DIR/.backup_$(date +%Y%m%d)"
+            mkdir -p "$backup_dir"
+            mv "$HOME/.finicky.js" "$backup_dir/.finicky.js"
+            print_warning "Moved ~/.finicky.js to .backup_*/ (it would override ~/.finicky.ts)"
+        fi
+    fi
+
     print_success "Symlinks created"
 }
 
@@ -212,6 +228,7 @@ main() {
     echo -e "  3. Start AeroSpace from Applications or add to Login Items"
     echo -e "  4. (Optional) Create ~/.zshrc.local for machine-specific config"
     echo -e "  5. (Optional) cp aerospace/aerospace-personal.toml.example aerospace/aerospace-personal.toml"
+    echo -e "  6. (Optional) Edit finicky/finicky.ts with your browsers and routing rules"
     echo ""
 }
 

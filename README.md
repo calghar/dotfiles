@@ -43,6 +43,8 @@ for dir in aerospace atuin btop cava fastfetch fish ghostty neovide nvim sketchy
     ln -sfn ~/dotfiles/$dir ~/.config/$dir
 done
 ln -sfn ~/dotfiles/.zshrc ~/.zshrc
+cp ~/dotfiles/finicky/finicky.example.ts ~/dotfiles/finicky/finicky.ts  # then edit
+ln -sfn ~/dotfiles/finicky/finicky.ts ~/.finicky.ts
 
 # Tmux plugins
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
@@ -73,6 +75,7 @@ aerospace/          # Tiling WM (base + personal config merge)
 atuin/              # Shell history
 btop/               # System monitor
 cava/               # Audio visualizer + shaders
+finicky/            # Link router (shared lib + gitignored personal config)
 ghostty/            # Terminal (config, mappings, appearances, shaders)
 nvim/               # Editor (NvChad-based, treesitter on main branch)
 sketchybar/         # Status bar (items, plugins, themes)
@@ -136,6 +139,16 @@ App-to-workspace assignments are stored in `aerospace-personal.toml` (git-ignore
 cp aerospace/aerospace-personal.toml.example aerospace/aerospace-personal.toml
 # Edit with your apps, then merge:
 ./aerospace/sync-config.sh
+```
+
+### Finicky Personal Config
+
+The live link-routing config is `finicky/finicky.ts` (git-ignored), symlinked to `~/.finicky.ts`. Shared helpers live in the tracked `finicky/lib.ts`. Copy the example to get started:
+
+```bash
+cp finicky/finicky.example.ts finicky/finicky.ts
+# Edit with your browsers and rules — Finicky reloads on save.
+# lib.ts changes only apply after finicky.ts is saved again.
 ```
 
 ### SketchyBar Themes

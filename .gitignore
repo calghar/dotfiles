@@ -32,6 +32,12 @@ aerospace/aerospace-personal.toml
 # Generated aerospace config (merged from .base + personal)
 aerospace/aerospace.toml
 
+# Personal Finicky config (live file, symlinked to ~/.finicky.ts)
+finicky/finicky.ts
+
+# Local backups made by setup.sh before overwriting files
+.backup_*/
+
 # Large binary files (wallpapers can be optional)
 # Uncomment if you want to exclude wallpapers from themes
 
